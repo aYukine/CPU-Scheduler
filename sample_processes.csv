@@ -1,0 +1,5 @@
+pid,arrival_time,burst_time,priority
+P1,0,4,0
+P2,1,2,0
+P3,3,9,0
+P4,4,5,0
