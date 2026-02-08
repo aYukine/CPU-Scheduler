@@ -37,7 +37,7 @@ python3 scheduler.py
 ### Running GUI Version (Optional)
 
 ```bash
-python3 gui_scheduler.py
+python3 scheduler_gui.py
 ```
 
 ### Input Process Data

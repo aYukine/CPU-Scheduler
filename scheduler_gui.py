@@ -94,7 +94,6 @@ class SchedulerGUI:
         tk.Button(
             btn_frame,
             text="Add Process",
-            command=self.add_process,
             bg='#27ae60',
             fg='white',
             font=('Arial', 10, 'bold'),
@@ -106,7 +105,6 @@ class SchedulerGUI:
         tk.Button(
             btn_frame,
             text="Clear All",
-            command=self.clear_processes,
             bg='#e74c3c',
             fg='white',
             font=('Arial', 10, 'bold'),
@@ -118,7 +116,6 @@ class SchedulerGUI:
         tk.Button(
             parent,
             text="Load from CSV",
-            command=self.load_from_csv,
             bg='#3498db',
             fg='white',
             font=('Arial', 10, 'bold'),
@@ -130,7 +127,6 @@ class SchedulerGUI:
         tk.Button(
             parent,
             text="Load Sample Data",
-            command=self.load_sample_data,
             bg='#9b59b6',
             fg='white',
             font=('Arial', 10, 'bold'),
@@ -159,7 +155,7 @@ class SchedulerGUI:
         self.process_tree.column('Burst', width=70)
         self.process_tree.column('Priority', width=70)
         
-        scrollbar = ttk.Scrollbar(list_frame, orient=tk.VERTICAL, command=self.process_tree.yview)
+        scrollbar = ttk.Scrollbar(list_frame, orient=tk.VERTICAL)
         self.process_tree.configure(yscroll=scrollbar.set)
         
         self.process_tree.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
@@ -168,7 +164,6 @@ class SchedulerGUI:
         tk.Button(
             parent,
             text="Delete Selected",
-            command=self.delete_selected_process,
             bg='#e67e22',
             fg='white',
             font=('Arial', 10),
@@ -198,7 +193,6 @@ class SchedulerGUI:
                 value=value,
                 bg='white',
                 font=('Arial', 10),
-                command=self.on_algorithm_change
             ).pack(anchor='w', padx=10, pady=2)
         
         quantum_frame = tk.Frame(parent, bg='white')
@@ -215,7 +209,6 @@ class SchedulerGUI:
         tk.Button(
             run_frame,
             text="RUN SIMULATION",
-            command=self.run_simulation,
             bg='#16a085',
             fg='white',
             font=('Arial', 14, 'bold'),
@@ -227,7 +220,7 @@ class SchedulerGUI:
         tk.Button(
             run_frame,
             text="SAVE RESULTS",
-            command=self.save_results,
+            
             bg='#8e44ad',
             fg='white',
             font=('Arial', 14, 'bold'),
